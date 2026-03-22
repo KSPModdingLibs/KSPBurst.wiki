@@ -8,8 +8,8 @@ This page is meant to walk you what you need to do to make use of Burst in your 
 
 There is also more detailed reference documentation for those that you can find by searching for it.
 
-[burst restrictions]: todo
-[advanced tricks]: todo
+[burst restrictions]: #restrictions
+[advanced tricks]: ./Tips-&-Tricks
 
 ## Depending on KSPBurst
 Since the 1.7.4.9 release, KSPBurst only compiles DLLs that have a `KSPAssemblyDependency` on KSPBurst or otherwise opt-in by declaring a `KSPBURST_ASSEMBLY` config node. In most cases you should be adding a `KSPAssemblyDependency` anyways. 
@@ -185,6 +185,16 @@ The ref parameters are nicer but come with some footguns.
 >
 > You can wrap this all up in a wrapper extension function that handles it for you (which you should probably be doing anyways) but you
 > do genuinely need to be careful about this because debugging mismatched pointers is not pleasant.
+
+> [!warning]
+> **Attempting to use a `[BurstCompile]` method on a struct will always fail**
+>
+> I'm not sure what causes this but for whatever reason it will always segfault. Instead of declaring them directly on the struct declare
+> your burst entry points on a static helper class and then call back into the struct.
+>
+> Note that this doesn't apply to the `Execute` method for
+> [custom job interfaces](https://github.com/KSPModdingLibs/KSPBurst/wiki/Tips-&-Tricks#creating-a-burst-compilable-custom-job).
+> Those seem to work fine even if requested through `BurstCompiler.CompileFunctionPointer`.
 
 ## Restrictions
 When you're writing code that is meant to be burst-compiled you need to restrict yourself to a subset of C# that unity calls HPC#.
