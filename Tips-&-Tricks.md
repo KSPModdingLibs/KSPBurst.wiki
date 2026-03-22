@@ -65,6 +65,11 @@ Now your job only uses unmanaged arrays and can be burst-compiled.
 
 In general the [`UnsafeUtility`](https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Unity.Collections.LowLevel.Unsafe.UnsafeUtility.html) class has a number of useful helpers for doing low-level operations.
 
+## Even better performance by using Unity.Mathematics
+LLVM's (and therefore Burst's) autovectorization is pretty good. A simple for loop that just does basic math will be vectorized pretty easily. One thing it cannot vectorize though, is external math calls like `sin`, `cos`, `exp`, `sqrt`, etc. `Unity.Mathematics`, however, comes with a [wide variety](https://docs.unity3d.com/Packages/com.unity.mathematics@1.2/api/Unity.Mathematics.math.html) of vectorized variants of these functions.
+
+If your bottleneck is evaluating trig/exponential functions then massaging your problem so that it can use a vectorized variant can easily give you another 3-4x speedup.
+
 ## Creating a burst-compilable custom job
 The [Unity.Jobs docs](https://docs.unity3d.com/Packages/com.unity.jobs@0.0/manual/custom_job_types.html) tell you how to create a custom job type but they don't tell you how to make it burst-compilable.
 
