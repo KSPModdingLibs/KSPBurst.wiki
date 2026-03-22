@@ -82,9 +82,7 @@ using Unity.Jobs;
 
 struct MyCustomJob : IJobParallelFor
 {
-    [ReadOnly]
     public NativeArrray<float> data;
-    [WriteOnly]
     public NativeArray<float> result;
 
     public void Execute(int i)
