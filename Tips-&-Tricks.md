@@ -102,7 +102,7 @@ You then implement the rest of `ICustomJobExtensions` like is documented in the 
 > * You have a custom job type in A.dll v1.0.0
 > * Mod B uses that custom job type and builds against A.dll v1.0.0
 > * You then publish A.dll v1.1.0
-> * The burst compiled methods in B will no longer be found.
+> * The burst compiled methods in B for that custom job type will no longer be found.
 
 ## Creating a custom burst-compilable interface
 One further trick is that the `Execute` method defined above doesn't actually have to be the main method for a job. The burst compiler will compile it no matter what the parameters are, so you can use this to create custom interfaces that are burst-compiled. You'll need to manually get and call the `Execute` method, but that is easy enough to wrap up in a nice interface. The only extra thing you need to do here is add a `[BurstCompile]` attribute on the `Execute` method so that `BurstCompiler.CompileFunctionPointer` doesn't throw an exception.
