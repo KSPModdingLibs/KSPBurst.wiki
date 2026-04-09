@@ -93,6 +93,17 @@ public static class ICustomJobExtensions
 
 You then implement the rest of `ICustomJobExtensions` like is documented in the unity guide. It is also helpful to look at how `IJob` and `IJobParallelFor` are implemented.
 
+> [!CAUTION]
+> If you are expecting other mod DLLs to use your custom interface you will need to make sure that your AssemblyVersion is fixed.
+> If you have another dll that uses your interface then the burst-compiled method will contain the version that that downstream dll
+> _was compiled against_, so bumping your DLL version will mean that the burst-compiled method won't be found.
+>
+> As a more detailed example:
+> * You have a custom job type in A.dll v1.0.0
+> * Mod B uses that custom job type and builds against A.dll v1.0.0
+> * You then publish A.dll v1.1.0
+> * The burst compiled methods in B will no longer be found.
+
 ## Creating a custom burst-compilable interface
 One further trick is that the `Execute` method defined above doesn't actually have to be the main method for a job. The burst compiler will compile it no matter what the parameters are, so you can use this to create custom interfaces that are burst-compiled. You'll need to manually get and call the `Execute` method, but that is easy enough to wrap up in a nice interface. The only extra thing you need to do here is add a `[BurstCompile]` attribute on the `Execute` method so that `BurstCompiler.CompileFunctionPointer` doesn't throw an exception.
 
